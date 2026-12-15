@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RuAI Detector</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101c32;
+    color: #172b49;
+}
+
+.header {
+    background: #101c32;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    background: #2867c7;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: #a9bdd9;
+    font-size: 13px;
+}
+
+.status {
+    color: #7de0b5;
+    font-size: 13px;
+}
+
+main {
+    max-width: 900px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    color: white;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #a9bdd9;
+    line-height: 1.6;
+}
+
+.panel {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #0003;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 17px;
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    resize: vertical;
+    font: inherit;
+    line-height: 1.6;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #2867c7;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    color: #8492a7;
+    font-size: 12px;
+    margin: 10px 0 20px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 10px;
+    background: #2867c7;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d53a5;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #f5f8fc;
+    border-radius: 14px;
+}
+
+.result h3 {
+    margin-top: 0;
+}
+
+.prediction {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2867c7;
+    margin: 12px 0;
+}
+
+.probability {
+    margin: 20px 0;
+}
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    transition: width .5s ease;
+}
+
+.human {
+    background: #269b75;
+}
+
+.ai {
+    background: #2867c7;
+}
+
+.disclaimer {
+    margin-top: 22px;
+    color: #8492a7;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    color: #849bb9;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 18px;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+
+    main {
+        margin: 30px auto;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">R</div>
+        <div>
+            <h1>RuAI Detector</h1>
+            <p>Интеллектуальный анализ текста</p>
+        </div>
+    </div>
+    <div class="status">● RuBERT Online</div>
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Кто автор этого текста?</h2>
+        <p>
+            Вставьте текст, и наша модель RuBERT
+            оценит вероятность того, что он создан
+            человеком или искусственным интеллектом.
+        </p>
+    </section>
+
+    <section class="panel">
+        <label for="textInput">Ваш текст</label>
+
+        <textarea
+            id="textInput"
+            maxlength="20000"
+            placeholder="Введите или вставьте текст для анализа..."
+        ></textarea>
+
+        <div class="meta">
+            <span>Поддерживается русский язык</span>
+            <span id="counter">0 / 20000</span>
+        </div>
+
+        <button id="analyzeButton" onclick="analyze()">
+            АНАЛИЗИРОВАТЬ ТЕКСТ
+        </button>
+
+        <div id="message"></div>
+
+        <section class="result" id="result">
+            <h3>Результат анализа</h3>
+
+            <div class="prediction" id="prediction"></div>
+
+            <div class="probability">
+                <div class="probability-label">
+                    <span>Human</span>
+                    <strong id="humanValue">0%</strong>
+                </div>
+                <div class="track">
+                    <div class="bar human" id="humanBar"></div>
+                </div>
+            </div>
+
+            <div class="probability">
+                <div class="probability-label">
+                    <span>AI</span>
+                    <strong id="aiValue">0%</strong>
+                </div>
+                <div class="track">
+                    <div class="bar ai" id="aiBar"></div>
+                </div>
+            </div>
+
+            <div class="disclaimer" id="disclaimer"></div>
+        </section>
+    </section>
+</main>
+
+<footer>
+    RuAI Detector · Powered by RuBERT
+</footer>
+
+<script>
+const input = document.getElementById("textInput");
+const button = document.getElementById("analyzeButton");
+
+input.addEventListener("input", () => {
+    document.getElementById("counter").textContent =
+        input.value.length + " / 20000";
+});
+
+async function analyze() {
+    const text = input.value.trim();
+
+    if (!text) {
+        document.getElementById("message").textContent =
+            "Введите текст для анализа.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "АНАЛИЗИРУЕМ...";
+    document.getElementById("message").textContent =
+        "RuBERT анализирует текст...";
+    document.getElementById("result").style.display = "none";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({text: text})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Ошибка сервера");
+        }
+
+        const human = data.probabilities.Human * 100;
+        const ai = data.probabilities.AI * 100;
+
+        document.getElementById("prediction").textContent =
+            data.prediction;
+
+        document.getElementById("humanValue").textContent =
+            human.toFixed(2) + "%";
+
+        document.getElementById("aiValue").textContent =
+            ai.toFixed(2) + "%";
+
+        document.getElementById("humanBar").style.width =
+            human + "%";
+
+        document.getElementById("aiBar").style.width =
+            ai + "%";
+
+        document.getElementById("disclaimer").textContent =
+            data.disclaimer;
+
+        document.getElementById("result").style.display = "block";
+        document.getElementById("message").textContent = "";
+
+    } catch (error) {
+        document.getElementById("message").textContent =
+            "Не удалось выполнить анализ: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "АНАЛИЗИРОВАТЬ ТЕКСТ";
+    }
+}
+</script>
+
+</body>
+</html>
