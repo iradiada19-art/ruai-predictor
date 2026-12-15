@@ -1,0 +1,10 @@
+{
+    "epochs": 3,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "best_checkpoint": "/kaggle/working/rubert_results/checkpoint-8620",
+    "best_metric": 0.8482753756083797,
+    "metric_for_best_model": "f1",
+    "max_length": 256
+}

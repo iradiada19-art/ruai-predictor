@@ -1,0 +1,12 @@
+{
+    "best_checkpoint": "/kaggle/working/rubert_results/checkpoint-8620",
+    "best_validation_f1": 0.8482753756083797,
+    "test_metrics": {
+        "test_loss": 0.6928002834320068,
+        "test_accuracy": 0.8543006022873384,
+        "test_precision": 0.8844261693222704,
+        "test_recall": 0.8151180889219733,
+        "test_f1": 0.8483589237920834,
+        "test_roc_auc": 0.9375460069379369
+    }
+}
